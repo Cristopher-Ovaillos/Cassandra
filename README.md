@@ -8,6 +8,8 @@
 
 ## Integrantes
 
+![BANNER](/IMG/image.png)
+
 * Joaquin Medel Severini
 * Sebastian Angel Iovaldi
 * Jonathan Josue Jan
@@ -50,11 +52,6 @@ podman-compose up -d
 ### 2. Acceso
 
 El proyecto incluye un archivo `compose.yaml` que levanta un nodo de Cassandra y una interfaz.
-
-```bash
-# podman
-podman-compose up -d
-```
 
 WEB: <http://localhost:8080>
 
