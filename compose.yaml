@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  cassandra:
+    image: docker.io/cassandra:latest
+    container_name: cassandra-server
+    hostname: cassandra-node
+    restart: always
+    environment:
+      CASSANDRA_CLUSTER_NAME: 'CassandraCluster'
+      CASSANDRA_LISTEN_ADRESS: cassandra-node
+      CASSANDRA_SEEDS: cassandra-node
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
+  cassandra-web:
+    image: docker.io/ipushc/cassandra-web
+    container_name: cassandra-web
+    depends_on:
+      - cassandra
+    ports:
+      - "8080:8083"
+    environment:
+      CASSANDRA_HOST: cassandra 
+      CASSANDRA_PORT: 9042
+
+volumes:
+  cassandra_data:
+    driver: local
